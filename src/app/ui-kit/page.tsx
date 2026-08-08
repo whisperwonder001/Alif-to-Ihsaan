@@ -1,4 +1,12 @@
-import { Bell, BookOpen } from "lucide-react";
+import { Bell, BookOpen, Sparkles, Users } from "lucide-react";
+
+import { Hero } from "@/components/sections/hero";
+import { Statistics } from "@/components/sections/statistics";
+import { CourseCard } from "@/components/sections/course-card";
+import { ResourceCard } from "@/components/sections/resource-card";
+import { Testimonials } from "@/components/sections/testimonials";
+import { QuoteBanner } from "@/components/sections/quote-banner";
+import { CTA } from "@/components/sections/cta";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -339,16 +347,138 @@ export default function UiKitPage() {
       <section className="space-y-4">
         <h2 className="text-h4">Navigation (Header) &amp; Footer</h2>
         <p className="text-small text-body">
-          Shown below at full width, outside the constrained container.
+          Shown below at full width, outside the constrained container — along
+          with the Hero, Statistics, Course/Resource Cards, Testimonials,
+          Quote Banner, and CTA sections.
         </p>
       </section>
     </main>
 
     <div className="border-t-4 border-dashed border-accent">
       <SiteHeader />
-      <div className="mx-auto max-w-[1280px] px-6 py-16 text-center text-small text-body">
-        (page content would go here)
-      </div>
+
+      <Hero
+        eyebrow="Now enrolling"
+        title="Learn to read the Qur'an with confidence and correct Tajweed."
+        description="One-to-one, structured lessons for children and adults — from the very first letter to fluent, beautiful recitation."
+        primaryCta={{ label: "Book a Free Trial", href: "/book-trial" }}
+        secondaryCta={{ label: "Explore Courses", href: "/courses" }}
+      />
+
+      <Statistics
+        stats={[
+          { value: "1,200+", label: "Students taught" },
+          { value: "15+", label: "Certified teachers" },
+          { value: "20+", label: "Countries reached" },
+          { value: "4.9/5", label: "Average rating" },
+        ]}
+      />
+
+      <section className="section-spacing">
+        <div className="mx-auto max-w-[1280px] px-6">
+          <div className="mx-auto mb-12 max-w-xl text-center">
+            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+              Featured Courses
+            </p>
+            <h2 className="text-h3">Start your Qur&apos;an journey</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <CourseCard
+              icon={<BookOpen strokeWidth={2} />}
+              title="Qur'an Reading Foundations"
+              description="Master the Arabic alphabet and reading fluency with structured, one-to-one guidance."
+              level="Beginner"
+              href="/courses/foundations"
+            />
+            <CourseCard
+              icon={<Sparkles strokeWidth={2} />}
+              title="Tajweed Mastery"
+              description="Learn the rules of correct pronunciation and beautify your recitation."
+              level="Intermediate"
+              href="/courses/tajweed"
+            />
+            <CourseCard
+              icon={<Users strokeWidth={2} />}
+              title="Family Qur'an Circle"
+              description="A shared learning track designed for parents and children to progress together."
+              level="All levels"
+              href="/courses/family"
+            />
+          </div>
+        </div>
+      </section>
+
+      <QuoteBanner
+        arabic="وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"
+        translation="And recite the Qur'an with measured, beautiful recitation."
+        source="Surah Al-Muzzammil, 73:4"
+      />
+
+      <Testimonials
+        eyebrow="Testimonials"
+        title="What our students say"
+        testimonials={[
+          {
+            quote:
+              "My son went from not knowing the alphabet to reading full pages in six months.",
+            name: "Amina R.",
+            role: "Parent of a student",
+          },
+          {
+            quote:
+              "The Tajweed course finally made the rules click for me as an adult learner.",
+            name: "Yusuf K.",
+            role: "Adult student",
+          },
+          {
+            quote: "Patient, structured, and genuinely caring teachers.",
+            name: "Fatima S.",
+            role: "Parent of a student",
+          },
+        ]}
+      />
+
+      <section className="section-spacing">
+        <div className="mx-auto max-w-[1280px] px-6">
+          <div className="mx-auto mb-12 max-w-xl text-center">
+            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+              Free Resources
+            </p>
+            <h2 className="text-h3">Learn something today</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <ResourceCard
+              category="Tajweed"
+              title="5 Common Makharij Mistakes"
+              description="The pronunciation errors most beginners make — and how to fix them."
+              href="/resources/makharij-mistakes"
+              imageAlt="Illustration representing Tajweed pronunciation points"
+            />
+            <ResourceCard
+              category="Parenting"
+              title="Building a Home Qur'an Routine"
+              description="Practical ways to keep daily recitation consistent as a family."
+              href="/resources/home-routine"
+              imageAlt="Illustration representing a family reading routine"
+            />
+            <ResourceCard
+              category="Beginners"
+              title="Your First Week Learning Arabic Letters"
+              description="What to expect and how to practice effectively as a total beginner."
+              href="/resources/first-week"
+              imageAlt="Illustration representing the Arabic alphabet"
+            />
+          </div>
+        </div>
+      </section>
+
+      <CTA
+        title="Ready to begin?"
+        description="Book a free trial lesson and see our teaching method for yourself — no commitment required."
+        primaryCta={{ label: "Book a Free Trial", href: "/book-trial" }}
+        secondaryCta={{ label: "Contact Us", href: "/contact" }}
+      />
+
       <SiteFooter />
     </div>
     </>
