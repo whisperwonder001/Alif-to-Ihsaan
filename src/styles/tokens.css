@@ -1,0 +1,130 @@
+/**
+ * DESIGN TOKENS — ALIF TO IHSAAN
+ * ------------------------------------------------------------------
+ * Single source of truth for every raw design value in the product.
+ * Nothing outside this file should hardcode a colour, spacing value,
+ * radius, shadow, duration, or breakpoint. Components consume these
+ * exclusively through Tailwind's generated utilities (see globals.css
+ * @theme block) or, where Tailwind can't reach (e.g. SVG fills), via
+ * `var(--token-name)` directly.
+ *
+ * Values are sourced 1:1 from the Master Build Specification.
+ */
+
+:root {
+  /* ---------------------------------------------------------------
+   * COLOUR — brand
+   * ------------------------------------------------------------- */
+  --color-primary: #0f5c4d; /* Emerald — primary brand colour */
+  --color-secondary: #f8f5ef; /* Ivory — secondary / section bg */
+  --color-accent: #c9a227; /* Gold — accent, highlights, CTAs */
+
+  /* COLOUR — text */
+  --color-heading: #1f2937;
+  --color-body: #4b5563;
+
+  /* COLOUR — surface & structure */
+  --color-border: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-muted: #f9fafb;
+
+  /* COLOUR — state */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-error: #dc2626;
+
+  /* ---------------------------------------------------------------
+   * TYPOGRAPHY
+   * ------------------------------------------------------------- */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", serif;
+
+  /* Desktop type scale (fluid variants applied via clamp() in globals.css) */
+  --text-h1: 4rem; /* 64px */
+  --text-h2: 3rem; /* 48px */
+  --text-h3: 2.25rem; /* 36px */
+  --text-h4: 1.75rem; /* 28px */
+  --text-paragraph: 1.125rem; /* 18px (body copy size) */
+  --text-small: 0.9375rem; /* 15px */
+
+  /* ---------------------------------------------------------------
+   * SPACING SCALE — never invent values outside this set
+   * ------------------------------------------------------------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-30: 7.5rem; /* 120px */
+
+  /* Section (vertical rhythm) spacing per breakpoint */
+  --section-spacing-desktop: var(--space-30); /* 120px */
+  --section-spacing-tablet: var(--space-20); /* 80px */
+  --section-spacing-mobile: var(--space-16); /* 64px */
+
+  /* ---------------------------------------------------------------
+   * RADIUS
+   * ------------------------------------------------------------- */
+  --radius-sm: 0.875rem; /* 14px */
+  --radius-md: 1.5rem; /* 24px */
+  --radius-lg: 2rem; /* 32px */
+  --radius-button: var(--radius-sm); /* 14px */
+  --radius-card: var(--radius-md); /* 24px */
+  --radius-image: 1.75rem; /* 28px */
+
+  /* ---------------------------------------------------------------
+   * SHADOWS — extremely soft, never harsh black
+   * ------------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 92, 77, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(31, 41, 55, 0.08);
+  --shadow-lg: 0 20px 48px -12px rgba(31, 41, 55, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(15, 92, 77, 0.35);
+
+  /* ---------------------------------------------------------------
+   * MOTION
+   * ------------------------------------------------------------- */
+  --duration-fast: 200ms;
+  --duration-base: 280ms;
+  --duration-slow: 350ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* no bounce, ever */
+
+  /* ---------------------------------------------------------------
+   * LAYOUT
+   * ------------------------------------------------------------- */
+  --container-max: 1280px;
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet: 8;
+  --grid-columns-mobile: 4;
+
+  /* Breakpoints (mirrored into Tailwind theme for JS/media-query parity) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/**
+ * DARK MODE
+ * ---------------------------------------------------------------
+ * The MBS is written for a light, ivory/emerald identity. Dark mode
+ * is supported per component rules ("support dark mode where
+ * relevant") using a calm charcoal surface rather than pure black,
+ * keeping the emerald/gold identity intact.
+ */
+.dark {
+  --color-heading: #f3f4f6;
+  --color-body: #cbd5e1;
+
+  --color-border: #27332f;
+  --color-surface: #10201b;
+  --color-muted: #142621;
+  --color-secondary: #0d1a16;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@plugin "tailwindcss-animate";
+
+/**
+ * @theme maps our raw design tokens (tokens.css) into Tailwind v4's
+ * CSS-first config, so utilities like `bg-primary`, `text-heading`,
+ * `rounded-card`, `shadow-md`, `duration-base` are generated
+ * automatically and stay in lockstep with the token source of truth.
+ */
+@theme inline {
+  /* Colour */
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-heading: var(--color-heading);
+  --color-body: var(--color-body);
+  --color-border: var(--color-border);
+  --color-surface: var(--color-surface);
+  --color-muted: var(--color-muted);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-arabic: var(--font-arabic);
+  --text-h1: var(--text-h1);
+  --text-h2: var(--text-h2);
+  --text-h3: var(--text-h3);
+  --text-h4: var(--text-h4);
+  --text-paragraph: var(--text-paragraph);
+  --text-small: var(--text-small);
+
+  /* Spacing */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-30: var(--space-30);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-button: var(--radius-button);
+  --radius-card: var(--radius-card);
+  --radius-image: var(--radius-image);
+
+  /* Shadow */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-focus: var(--shadow-focus);
+
+  /* Motion */
+  --duration-fast: var(--duration-fast);
+  --duration-base: var(--duration-base);
+  --duration-slow: var(--duration-slow);
+  --ease-standard: var(--ease-standard);
+
+  /* Animation (component-level, e.g. Radix Accordion height transition) */
+  --animate-accordion-down: accordion-down var(--duration-base) var(--ease-standard);
+  --animate-accordion-up: accordion-up var(--duration-base) var(--ease-standard);
+
+  /* Layout */
+  --container-max: var(--container-max);
+
+  /* NOTE: breakpoints are intentionally NOT re-declared here.
+   * Tailwind's built-in sm/md/lg/xl (640/768/1024/1280px) already
+   * match the MBS values exactly, and Tailwind needs breakpoints as
+   * literal values at build time — indirecting through a CSS
+   * variable (as tokens.css does, for documentation purposes) isn't
+   * resolvable at that stage. tokens.css remains the source of
+   * truth for the *values*; Tailwind's defaults are what implements
+   * them. */
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-secondary);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: var(--text-paragraph);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* Fluid desktop -> mobile type scale, per MBS "use fluid typography" */
+  h1 {
+    font-size: clamp(2.25rem, 4.5vw + 1rem, var(--text-h1));
+  }
+  h2 {
+    font-size: clamp(1.875rem, 3.5vw + 1rem, var(--text-h2));
+  }
+  h3 {
+    font-size: clamp(1.5rem, 2.5vw + 1rem, var(--text-h3));
+  }
+  h4 {
+    font-size: clamp(1.25rem, 1.5vw + 1rem, var(--text-h4));
+  }
+
+  [dir="rtl"],
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  /* Visible, brand-consistent focus states (accessibility requirement) */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+}
+
+@layer utilities {
+  /* Section rhythm utility, kept in one place so spacing never drifts */
+  .section-spacing {
+    padding-block: var(--section-spacing-mobile);
+  }
+  @media (min-width: 768px) {
+    .section-spacing {
+      padding-block: var(--section-spacing-tablet);
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-spacing {
+      padding-block: var(--section-spacing-desktop);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
