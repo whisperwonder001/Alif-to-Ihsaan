@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # We use next.config's output: "export" (plain static site) — this
+  # stops Netlify from auto-installing its Next.js Runtime plugin,
+  # which tries to serve the app as a hybrid SSR app instead and can
+  # cause inconsistent 404s on routes other than the homepage.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Static export produces /courses.html etc. — ensure clean URLs
+# resolve correctly, and any truly missing page falls back to 404.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

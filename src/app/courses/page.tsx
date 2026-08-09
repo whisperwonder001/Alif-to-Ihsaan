@@ -38,9 +38,9 @@ const courses = [
   },
   {
     icon: <GraduationCap strokeWidth={2} />,
-    title: "Advanced Recitation & Ijazah Path",
+    title: "Advanced Recitation Track",
     description:
-      "For confident readers ready to refine their recitation toward an ijazah.",
+      "For confident readers ready to refine and perfect their recitation.",
     level: "Advanced",
     href: "/courses/advanced",
   },

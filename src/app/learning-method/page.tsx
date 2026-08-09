@@ -63,7 +63,7 @@ export default function LearningMethodPage() {
             value: "teachers",
             label: "Teachers",
             content:
-              "All teachers are ijazah-certified in Qur'anic recitation and trained specifically in teaching beginners of all ages.",
+              "All teachers are carefully vetted and specifically trained in teaching Qur'an reading and Tajweed to beginners of all ages.",
           },
         ]}
       />

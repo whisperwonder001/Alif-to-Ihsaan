@@ -32,7 +32,7 @@ const posts = [
   {
     category: "Update",
     title: "New Advanced Recitation Track Now Open",
-    description: "Details on our new ijazah-path course for confident readers.",
+    description: "Details on our new advanced recitation track for confident readers.",
     href: "/blog/advanced-track-launch",
     imageAlt: "Illustration representing an advanced course launch",
   },

@@ -43,9 +43,9 @@ export default function HomePage() {
           },
           {
             icon: <ShieldCheck strokeWidth={2} />,
-            title: "Ijazah-certified teachers",
+            title: "Carefully vetted teachers",
             description:
-              "Every instructor holds a verified ijazah in Qur'anic recitation.",
+              "Every instructor is trained specifically in teaching Qur'an reading and Tajweed to beginners.",
           },
           {
             icon: <Video strokeWidth={2} />,
@@ -151,7 +151,7 @@ export default function HomePage() {
             value: "teachers",
             label: "Teachers",
             content:
-              "All teachers are ijazah-certified in Qur'anic recitation and trained specifically in teaching beginners of all ages.",
+              "All teachers are carefully vetted and specifically trained in teaching Qur'an reading and Tajweed to beginners of all ages.",
           },
         ]}
       />
