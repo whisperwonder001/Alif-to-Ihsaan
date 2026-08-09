@@ -1,5 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +28,15 @@ function Hero({ eyebrow, title, description, primaryCta, secondaryCta }: HeroPro
   return (
     <section className="section-spacing">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-6 text-center">
+        <Image
+          src="/hero-motif.svg"
+          alt=""
+          width={72}
+          height={72}
+          className="animate-fade-up"
+          priority
+        />
+
         {eyebrow ? (
           <div className="animate-fade-up">
             <Badge variant="outline">{eyebrow}</Badge>
