@@ -5,9 +5,9 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { siteConfig } from "@/config/site";
 import type { NavItem } from "@/types";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/layout/logo";
 import {
   Drawer,
   DrawerTrigger,
@@ -39,9 +39,7 @@ function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-6">
-        <Link href="/" className="text-h4 font-semibold text-heading">
-          {siteConfig.shortName}
-        </Link>
+        <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {primaryNav.map((item) => (

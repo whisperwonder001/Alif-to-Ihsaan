@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import type { NavItem } from "@/types";
 import { NewsletterForm } from "@/components/ui/newsletter-form";
+import { Logo } from "@/components/layout/logo";
 
 const explore: NavItem[] = [
   { label: "About", href: "/about" },
@@ -31,7 +32,7 @@ function SiteFooter() {
       <div className="mx-auto max-w-[1280px] px-6 py-16">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="text-h4 font-semibold text-heading">{siteConfig.shortName}</p>
+            <Logo />
             <p className="mt-3 max-w-sm text-small text-body">{siteConfig.tagline}</p>
             <div className="mt-6 max-w-sm">
               <p className="mb-2 text-small font-medium text-heading">
