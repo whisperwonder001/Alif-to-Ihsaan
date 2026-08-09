@@ -101,6 +101,17 @@
   }
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -176,6 +187,23 @@
     .section-spacing {
       padding-block: var(--section-spacing-desktop);
     }
+  }
+
+  /* Pure-CSS entrance animation for above-the-fold content (e.g.
+   * Hero) — avoids shipping Framer Motion + client-side JS just for
+   * a one-time fade+slide-up on mount. Respects prefers-reduced-motion
+   * automatically via the global override below. */
+  .animate-fade-up {
+    animation: fade-up var(--duration-slow) var(--ease-standard) both;
+  }
+  .animate-fade-up-delay-1 {
+    animation: fade-up var(--duration-slow) var(--ease-standard) 0.05s both;
+  }
+  .animate-fade-up-delay-2 {
+    animation: fade-up var(--duration-slow) var(--ease-standard) 0.1s both;
+  }
+  .animate-fade-up-delay-3 {
+    animation: fade-up var(--duration-slow) var(--ease-standard) 0.15s both;
   }
 }
 

@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,49 +15,31 @@ export interface HeroProps {
 /**
  * Hero
  * ---------------------------------------------------------------
- * Homepage opening section. Motion is a single restrained fade +
- * slide-up on mount (per MBS: 200–350ms, no bounce) — not a
- * scroll-triggered animation, since this is above the fold and
- * should render as fast and calm as possible.
+ * Homepage opening section. Server component — the entrance motion
+ * (fade + slide-up, per MBS: 200–350ms, no bounce) is done with a
+ * pure CSS animation (`animate-fade-up`, see globals.css) rather
+ * than Framer Motion, so this above-the-fold content ships zero
+ * extra client JS and renders immediately. Framer Motion is still
+ * used elsewhere for scroll-triggered reveals, which genuinely need
+ * JS (see `Statistics`).
  */
 function Hero({ eyebrow, title, description, primaryCta, secondaryCta }: HeroProps) {
   return (
     <section className="section-spacing">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-6 text-center">
         {eyebrow ? (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
-          >
+          <div className="animate-fade-up">
             <Badge variant="outline">{eyebrow}</Badge>
-          </motion.div>
+          </div>
         ) : null}
 
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1], delay: 0.05 }}
-          className="max-w-3xl"
-        >
-          {title}
-        </motion.h1>
+        <h1 className="max-w-3xl animate-fade-up-delay-1">{title}</h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1], delay: 0.1 }}
-          className="max-w-xl text-paragraph text-body"
-        >
+        <p className="max-w-xl animate-fade-up-delay-2 text-paragraph text-body">
           {description}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1], delay: 0.15 }}
-          className="flex flex-col gap-3 sm:flex-row"
-        >
+        <div className="flex animate-fade-up-delay-3 flex-col gap-3 sm:flex-row">
           <Button asChild size="lg">
             <Link href={primaryCta.href}>{primaryCta.label}</Link>
           </Button>
@@ -69,7 +48,7 @@ function Hero({ eyebrow, title, description, primaryCta, secondaryCta }: HeroPro
               <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
             </Button>
           ) : null}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
