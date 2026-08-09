@@ -1,4 +1,4 @@
-import { BookOpen, Heart, ShieldCheck, Sparkles, Users, Video } from "lucide-react";
+import { Heart, ShieldCheck, Sparkles, Users, Video, BookOpen } from "lucide-react";
 
 import { Hero } from "@/components/sections/hero";
 import { WhyUs } from "@/components/sections/why-us";
@@ -8,6 +8,8 @@ import { TeachingMethod } from "@/components/sections/teaching-method";
 import { Testimonials } from "@/components/sections/testimonials";
 import { QuoteBanner } from "@/components/sections/quote-banner";
 import { CTA } from "@/components/sections/cta";
+import { courses } from "@/data/courses";
+import { courseIcons } from "@/lib/course-icons";
 
 /**
  * Homepage
@@ -106,27 +108,19 @@ export default function HomePage() {
             <h2 className="text-h3">Start your Qur&apos;an journey</h2>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            <CourseCard
-              icon={<BookOpen strokeWidth={2} />}
-              title="Qur'an Reading Foundations"
-              description="Master the Arabic alphabet and reading fluency with structured, one-to-one guidance."
-              level="Beginner"
-              href="/courses/foundations"
-            />
-            <CourseCard
-              icon={<Sparkles strokeWidth={2} />}
-              title="Tajweed Mastery"
-              description="Learn the rules of correct pronunciation and beautify your recitation."
-              level="Intermediate"
-              href="/courses/tajweed"
-            />
-            <CourseCard
-              icon={<Users strokeWidth={2} />}
-              title="Family Qur'an Circle"
-              description="A shared learning track designed for parents and children to progress together."
-              level="All levels"
-              href="/courses/family"
-            />
+            {courses.slice(0, 3).map((course) => {
+              const Icon = courseIcons[course.icon];
+              return (
+                <CourseCard
+                  key={course.slug}
+                  icon={<Icon strokeWidth={2} />}
+                  title={course.title}
+                  description={course.description}
+                  level={course.level}
+                  href={`/courses/${course.slug}`}
+                />
+              );
+            })}
           </div>
         </div>
       </section>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { BookOpen, Sparkles, Users, GraduationCap } from "lucide-react";
 
 import { PageHeader } from "@/components/sections/page-header";
 import { CourseCard } from "@/components/sections/course-card";
 import { CTA } from "@/components/sections/cta";
+import { courses } from "@/data/courses";
+import { courseIcons } from "@/lib/course-icons";
 
 export const metadata: Metadata = {
   title: "Courses",
@@ -11,46 +12,6 @@ export const metadata: Metadata = {
     "Explore Alif to Ihsaan's Qur'an reading and Tajweed courses, from complete beginners to advanced recitation.",
 };
 
-const courses = [
-  {
-    icon: <BookOpen strokeWidth={2} />,
-    title: "Qur'an Reading Foundations",
-    description:
-      "Master the Arabic alphabet and reading fluency with structured, one-to-one guidance.",
-    level: "Beginner",
-    href: "/courses/foundations",
-  },
-  {
-    icon: <Sparkles strokeWidth={2} />,
-    title: "Tajweed Mastery",
-    description:
-      "Learn the rules of correct pronunciation and beautify your recitation.",
-    level: "Intermediate",
-    href: "/courses/tajweed",
-  },
-  {
-    icon: <Users strokeWidth={2} />,
-    title: "Family Qur'an Circle",
-    description:
-      "A shared learning track designed for parents and children to progress together.",
-    level: "All levels",
-    href: "/courses/family",
-  },
-  {
-    icon: <GraduationCap strokeWidth={2} />,
-    title: "Advanced Recitation Track",
-    description:
-      "For confident readers ready to refine and perfect their recitation.",
-    level: "Advanced",
-    href: "/courses/advanced",
-  },
-];
-
-/**
- * Courses listing page. Course data is inlined here for now — move
- * to `src/data/courses.ts` once real course content exists, so this
- * page just maps over it.
- */
 export default function CoursesPage() {
   return (
     <>
@@ -63,9 +24,19 @@ export default function CoursesPage() {
       <section className="section-spacing">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="grid gap-6 md:grid-cols-2">
-            {courses.map((course) => (
-              <CourseCard key={course.href} {...course} />
-            ))}
+            {courses.map((course) => {
+              const Icon = courseIcons[course.icon];
+              return (
+                <CourseCard
+                  key={course.slug}
+                  icon={<Icon strokeWidth={2} />}
+                  title={course.title}
+                  description={course.description}
+                  level={course.level}
+                  href={`/courses/${course.slug}`}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
