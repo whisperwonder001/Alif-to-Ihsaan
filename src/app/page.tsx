@@ -100,7 +100,7 @@ export default function HomePage() {
       <section className="section-spacing">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="mx-auto mb-12 max-w-xl text-center">
-            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-primary uppercase">
               Featured Courses
             </p>
             <h2 className="text-h3">Start your Qur&apos;an journey</h2>

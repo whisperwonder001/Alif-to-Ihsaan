@@ -31,7 +31,7 @@ function LearningJourney({ eyebrow, title, steps }: LearningJourneyProps) {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
           <div>
             {eyebrow ? (
-              <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+              <p className="mb-2 text-small font-semibold tracking-[0.15em] text-primary uppercase">
                 {eyebrow}
               </p>
             ) : null}

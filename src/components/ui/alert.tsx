@@ -17,8 +17,8 @@ const alertVariants = cva(
     variants: {
       variant: {
         info: "border-border bg-muted text-body [&_svg]:text-primary",
-        success: "border-success/30 bg-success/5 text-heading [&_svg]:text-success",
-        warning: "border-warning/30 bg-warning/5 text-heading [&_svg]:text-warning",
+        success: "border-success/30 bg-success/5 text-heading [&_svg]:text-success-strong",
+        warning: "border-warning/30 bg-warning/5 text-heading [&_svg]:text-warning-strong",
         error: "border-error/30 bg-error/5 text-heading [&_svg]:text-error",
       },
     },

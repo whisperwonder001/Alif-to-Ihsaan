@@ -22,7 +22,7 @@ export default function ContactPage() {
       <section className="section-spacing">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-primary uppercase">
               Reach us directly
             </p>
             <div className="flex items-center gap-3 text-body">

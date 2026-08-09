@@ -23,14 +23,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-primary text-white hover:bg-primary/90",
-        accent: "bg-accent text-white hover:bg-accent/90",
+        accent: "bg-accent text-heading hover:bg-accent/90",
         outline:
           "border border-border bg-transparent text-heading hover:bg-muted",
         ghost: "bg-transparent text-heading hover:bg-muted",
         link: "bg-transparent text-primary underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
-        sm: "h-10 px-4 text-small",
+        sm: "h-11 px-4 text-small",
         md: "h-11 px-6",
         lg: "h-[3.25rem] px-8 text-paragraph",
       },

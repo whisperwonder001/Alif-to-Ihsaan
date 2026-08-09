@@ -69,7 +69,7 @@ const DrawerContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute top-5 right-5 rounded-sm text-body transition-colors duration-fast hover:text-heading focus-visible:shadow-focus">
+      <DialogPrimitive.Close className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-sm text-body transition-colors duration-fast hover:text-heading focus-visible:shadow-focus">
         <X className="size-5" strokeWidth={2} />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -84,7 +84,7 @@ const DrawerTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-h4 font-semibold text-heading pr-6", className)}
+    className={cn("text-h4 font-semibold text-heading pr-8", className)}
     {...props}
   />
 ));

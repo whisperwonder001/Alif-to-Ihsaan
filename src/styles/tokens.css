@@ -33,6 +33,16 @@
   --color-warning: #f59e0b;
   --color-error: #dc2626;
 
+  /* Darker text-safe variants of success/warning, for use as small
+   * text or icon colour on light backgrounds. The base success/
+   * warning tokens above are ~2-3:1 contrast against white (fine
+   * for solid-fill badges/buttons with white text, or large
+   * decorative use) but fail WCAG AA (4.5:1) as small foreground
+   * text — these darker variants of the same hue pass ~4.5-5:1 and
+   * should be used instead for badge/alert text and icons. */
+  --color-success-strong: #15803d;
+  --color-warning-strong: #b45309;
+
   /* ---------------------------------------------------------------
    * TYPOGRAPHY
    * ------------------------------------------------------------- */

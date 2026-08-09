@@ -16,11 +16,11 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border-transparent bg-primary text-white",
-        accent: "border-transparent bg-accent text-white",
+        accent: "border-transparent bg-accent text-heading",
         outline: "border-border bg-transparent text-heading",
         muted: "border-transparent bg-muted text-body",
-        success: "border-transparent bg-success/10 text-success",
-        warning: "border-transparent bg-warning/10 text-warning",
+        success: "border-transparent bg-success/10 text-success-strong",
+        warning: "border-transparent bg-warning/10 text-warning-strong",
         error: "border-transparent bg-error/10 text-error",
       },
     },

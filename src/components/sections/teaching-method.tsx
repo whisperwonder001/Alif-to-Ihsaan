@@ -25,7 +25,7 @@ function TeachingMethod({ eyebrow, title, tabs }: TeachingMethodProps) {
     <section className="section-spacing">
       <div className="mx-auto max-w-[720px] px-6 text-center">
         {eyebrow ? (
-          <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+          <p className="mb-2 text-small font-semibold tracking-[0.15em] text-primary uppercase">
             {eyebrow}
           </p>
         ) : null}

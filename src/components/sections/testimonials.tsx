@@ -29,7 +29,7 @@ function Testimonials({ eyebrow, title, testimonials }: TestimonialsProps) {
       <div className="mx-auto max-w-[1280px] px-6">
         <div className="mx-auto mb-12 max-w-xl text-center">
           {eyebrow ? (
-            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-accent uppercase">
+            <p className="mb-2 text-small font-semibold tracking-[0.15em] text-primary uppercase">
               {eyebrow}
             </p>
           ) : null}

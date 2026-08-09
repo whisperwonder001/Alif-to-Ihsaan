@@ -53,9 +53,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   robots: {
     index: true,
     follow: true,
@@ -80,8 +77,17 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased">
         <ThemeProvider>
+          {/* Skip link: first focusable element, visually hidden until
+           * focused, so keyboard/screen-reader users can bypass the
+           * header nav instead of tabbing through it on every page. */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
           <SiteHeader />
-          {children}
+          <main id="main-content">{children}</main>
           <SiteFooter />
         </ThemeProvider>
       </body>

@@ -46,7 +46,7 @@ function NewsletterForm({ className, onSubscribe, ...props }: NewsletterFormProp
 
   if (submitted) {
     return (
-      <div className={cn("flex items-center gap-2 text-body text-success", className)}>
+      <div className={cn("flex items-center gap-2 text-body text-success-strong", className)}>
         <CheckCircle2 className="size-5" strokeWidth={2} aria-hidden="true" />
         <p className="text-small font-medium">You&apos;re subscribed — jazakallahu khairan.</p>
       </div>
