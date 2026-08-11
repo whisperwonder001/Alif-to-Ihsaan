@@ -8,35 +8,12 @@ import {
   PaginationPrevious,
   PaginationNext,
 } from "@/components/ui/pagination";
+import { blogPosts } from "@/data/blog-posts";
 
 export const metadata: Metadata = {
   title: "Blog",
   description: "News, reflections, and updates from Alif to Ihsaan.",
 };
-
-const posts = [
-  {
-    category: "News",
-    title: "Welcome to Alif to Ihsaan",
-    description: "Why we started this platform, and what's coming next.",
-    href: "/blog/welcome",
-    imageAlt: "Illustration representing a welcome banner",
-  },
-  {
-    category: "Reflection",
-    title: "Why Tajweed Matters Beyond Pronunciation",
-    description: "How correct recitation connects to deeper reflection on meaning.",
-    href: "/blog/why-tajweed-matters",
-    imageAlt: "Illustration representing reflection during recitation",
-  },
-  {
-    category: "Update",
-    title: "New Advanced Recitation Track Now Open",
-    description: "Details on our new advanced recitation track for confident readers.",
-    href: "/blog/advanced-track-launch",
-    imageAlt: "Illustration representing an advanced course launch",
-  },
-];
 
 export default function BlogPage() {
   return (
@@ -46,8 +23,15 @@ export default function BlogPage() {
       <section className="section-spacing">
         <div className="mx-auto max-w-[1280px] px-6">
           <div className="grid gap-6 md:grid-cols-3">
-            {posts.map((post) => (
-              <ResourceCard key={post.href} {...post} />
+            {blogPosts.map((post) => (
+              <ResourceCard
+                key={post.slug}
+                category={post.category}
+                title={post.title}
+                description={post.description}
+                href={`/blog/${post.slug}`}
+                imageAlt={post.imageAlt}
+              />
             ))}
           </div>
 
